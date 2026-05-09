@@ -1,0 +1,22 @@
+syntax = "proto3";
+//import "google/protobuf/timestamp.proto";
+option java_outer_classname="StockTradingProto";
+option java_multiple_files=true;
+option java_package="com.techexample.grpc";
+package  com.techexample;
+
+message StockReqeust{
+  string stock_symbol=1;
+}
+message StockResponse{
+  string stock_symbol=1;
+  double price=2;
+  string timestamp=3;
+}
+
+service StockTradingService{
+  //UNARY - RPC -> GET CURRENT STOCK PRICE
+  rpc getStockPrice(StockReqeust) returns (StockResponse);
+
+  //SERVER STREAMING
+}
