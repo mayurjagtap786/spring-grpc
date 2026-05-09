@@ -1,0 +1,39 @@
+syntax = "proto3";
+option java_multiple_files=true;
+option java_package="com.example";
+option java_outer_classname="EmployeeProto";
+import "google/protobuf/timestamp.proto";
+package com.example;
+message Employee{
+  int32 id=1;
+  string name=2;
+  double salary=3;
+  bool isActive=4;
+  repeated Department department=5;
+  map<string,string> addressMap =6;
+  bytes profilePicture=7;
+  google.protobuf.Timestamp joinDate=8;
+}
+message Department{
+  int32 id=1;
+  string name=2;
+}
+message EmployeeList{
+  repeated Employee employee=1;
+}
+message EmployeeRequest{
+  int32 id=1;
+}
+message Empty{
+
+}
+service EmployeeService{
+  //get Employee by id
+  rpc getEmployee(Employee) returns (Employee);
+
+  //add an employee
+  rpc addEmployee(Employee) returns (Employee);
+
+  //get all employee list
+  rpc getAllEmployees(Empty) returns (EmployeeList);
+}
