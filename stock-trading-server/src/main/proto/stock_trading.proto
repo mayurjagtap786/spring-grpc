@@ -13,10 +13,27 @@ message StockResponse{
   double price=2;
   string timestamp=3;
 }
+message StockOrder{
+  string order_id=1;
+  string stock_symbol=2;
+  int32 quantity=3;
+  double price=4;
+  string order_type=5; //BUY or SELL
 
+
+}
+message OrderSummary{
+  int32 total_order=1;
+  double total_amount=2;
+  int32 success_count=3;
+}
 service StockTradingService{
   //UNARY - RPC -> GET CURRENT STOCK PRICE
   rpc getStockPrice(StockReqeust) returns (StockResponse);
 
   //SERVER STREAMING
+  rpc subscribeStockPrice(StockReqeust) returns (stream StockResponse);
+
+  //CLIENT STREAMING place multiple stock order
+  rpc bulkStockOrder(stream StockOrder) returns (OrderSummary);
 }

@@ -1,0 +1,5 @@
+{"order_id": "1", "order_type": "BUY", "price": 500, "quantity": 2, "stock_symbol": "AMZN" }
+{"order_id": "2", "order_type": "BUY", "price": 1530, "quantity": 3, "stock_symbol": "GOOGL" }
+{"order_id": "3", "order_type": "SELL", "price": 2547, "quantity": 7, "stock_symbol": "APPL" }
+{"order_id": "4", "order_type": "BUY", "price": 450, "quantity": 5, "stock_symbol": "TSLA" }
+{"order_id": "5", "order_type": "SELL", "price": 785, "quantity": 25, "stock_symbol": "META" }

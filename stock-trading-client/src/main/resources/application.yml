@@ -1,0 +1,7 @@
+spring:
+  grpc:
+    client:
+      channels:
+        local:
+          address=localhost: 9091
+          negotiation-type: PLAINTEXT
